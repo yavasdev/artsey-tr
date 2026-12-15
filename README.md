@@ -28,7 +28,7 @@ Sıfırdan el yapımı, **sağ el ARTSEY.IO v0.9 (Türkçe uyumlu)** 8 tuşlu ch
   - `A` Hold (`180 ms`) → Parantezler (`( [ { ) ] }`) — dinamik anlık basış
   - `E` Hold (`180 ms`) → Semboller (``# ` ; \ @ - =``) — dinamik anlık basış
   - Boş bırakılan Hold tuşu kendi harfini (`o / s / a / e`) yazar; `ignoreMask` rollover koruması fazladan harf sızmasını engeller.
-- **7 Günlük Sağ-El Güç Kısayolu:**
+- **7 Ekstra Önemli Kısayol:**
   - `E + R + Y` → `Ctrl + Backspace` (Kelime Sil) · `A + E + Y` → `Shift + Enter` (Yeni Satır)
   - `A + E + R` → `Ctrl + A` · `O + S` → `Ctrl + Z` · `T + O` → `Ctrl + Y` · `R + Y` → `Ctrl + C` · `T + Y` → `Ctrl + V`
 - **Seri Silme & Kilitli Modlar:**
@@ -84,6 +84,7 @@ artsey-tr/
 ├── LICENSE                          # MIT Lisansı
 ├── docs/
 │   ├── assets/
+│   │   ├── assets/layout-tr-v0.9.jpg       # Türkçe ARTSEY v0.9 referans posteri
 │   │   ├── artsey-tr-top-view.jpg          # Tamamlanmış prototip üst görünüm (A R T S / E Y I O)
 │   │   ├── artsey-tr-bottom-view.jpg       # Alt yüzey kablolama ve Pro Micro bağlantısı
 │   │   ├── plate-dimensions-85x55mm.png    # 85×55 mm kredi kartı üst plaka ölçü çizimi
@@ -91,7 +92,6 @@ artsey-tr/
 │   │   ├── underside-soldering-closeup.jpg # Ortak GND hattı ve switch lehimleme yakın çekim
 │   │   └── wiring-schematic-9pin.png       # 9-pin modüler fiş & Pro Micro / nRF52840 şeması
 │   ├── hardware-build.md            # Kredi kartı delik ölçüleri, lehimleme, kasa/bant montajı
-│   ├── assets/layout-tr-v0.9.jpg           # Türkçe ARTSEY v0.9 referans posteri
 │   └── wireless-nrf52840-plan.md    # nRF52840 Pro Micro, LiPo B+/B- şarj ve ZMK geçiş notları
 ├── firmware/
 │   ├── hardware_test/
