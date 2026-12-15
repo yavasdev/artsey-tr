@@ -63,14 +63,17 @@ const Chord SYM_TBL[] = {
 
 bool rawSt[8]={1,1,1,1,1,1,1,1}, stableSt[8]={1,1,1,1,1,1,1,1};
 unsigned long lastChg[8]={0}, holdStart=0, lastMouse=0, bsStart=0, bsLast=0;
-uint8_t prevM=0, chordM=0, holdBit=0, lockedL=L_BASE, activeL=L_BASE;
-bool holdAct=0, holdUsed=0, panicWait=0, bsRep=0, lDown=0, rDown=0;
+unsigned long lBtnT=0, rBtnT=0, mouseMoveT=0, navHoldT=0, navRepT=0;
+uint8_t prevM=0, chordM=0, holdBit=0, navM=0, lockedL=L_BASE, activeL=L_BASE;
+bool holdAct=0, holdUsed=0, panicWait=0, bsRep=0, lDown=0, rDown=0, navRep=0;
 bool osShift=0, shiftLock=0, osCtrl=0, osAlt=0, osGui=0;
+
+uint8_t bitCount(uint8_t x) { uint8_t c=0; while (x) { c += (x & 1); x >>= 1; } return c; }
 
 void clearAll() {
   Keyboard.releaseAll(); Mouse.release(MOUSE_LEFT); Mouse.release(MOUSE_RIGHT);
-  lDown=rDown=0; osShift=shiftLock=osCtrl=osAlt=osGui=0;
-  lockedL=activeL=L_BASE; holdAct=holdUsed=bsRep=0; holdBit=chordM=0;
+  lDown=rDown=0; lBtnT=rBtnT=mouseMoveT=0; osShift=shiftLock=osCtrl=osAlt=osGui=0;
+  lockedL=activeL=L_BASE; holdAct=holdUsed=bsRep=navRep=0; holdBit=chordM=navM=0;
 }
 
 void tapCombo(uint8_t modKey, uint8_t k) {
@@ -132,35 +135,55 @@ void doHold(uint8_t l, uint8_t m) {
   if (l == L_SYM)   runTable(SYM_TBL,   sizeof(SYM_TBL)/sizeof(Chord),   m, true);
 }
 
+uint8_t navKeyFor(uint8_t m) {
+  if (m == B_R) return KEY_UP_ARROW;    if (m == B_Y) return KEY_DOWN_ARROW;
+  if (m == B_E) return KEY_LEFT_ARROW;  if (m == B_I) return KEY_RIGHT_ARROW;
+  if (m == B_A) return KEY_HOME;        if (m == B_T) return KEY_END;
+  if (m == B_S) return KEY_PAGE_UP;     if (m == B_O) return KEY_PAGE_DOWN;
+  return 0;
+}
+
 void doNav(uint8_t m) {
-  if (m == (B_R|B_E|B_I)) { lockedL = L_BASE; panicWait = 1; return; }
-  if (m != prevM && m != 0) {
-    if (m == B_R) tapRaw(KEY_UP_ARROW, 0);
-    else if (m == B_Y) tapRaw(KEY_DOWN_ARROW, 0);
-    else if (m == B_E) tapRaw(KEY_LEFT_ARROW, 0);
-    else if (m == B_I) tapRaw(KEY_RIGHT_ARROW, 0);
-    else if (m == B_A) tapRaw(KEY_HOME, 0);
-    else if (m == B_T) tapRaw(KEY_END, 0);
-    else if (m == B_S) tapRaw(KEY_PAGE_UP, 0);
-    else if (m == B_O) tapRaw(KEY_PAGE_DOWN, 0);
+  unsigned long now = millis(); navM |= m;
+  uint8_t k = navKeyFor(m);
+  if (k && m == navM) {
+    if (prevM != m) navHoldT = now;
+    else if (now - navHoldT >= 300 && now - navRepT >= 60) {
+      tapRaw(k, 0); navRepT = now; navRep = 1;
+    }
+  }
+  if (m == 0 && navM != 0) {
+    if (!navRep) {
+      if (navM == (B_R|B_E|B_I)) lockedL = L_BASE;
+      else { uint8_t rk = navKeyFor(navM); if (rk) tapRaw(rk, 0); }
+    }
+    navM = 0; navRep = 0;
   }
 }
 
 void doMouse(uint8_t m) {
   if (m == (B_A|B_T|B_Y)) { clearAll(); panicWait = 1; return; }
-  if (m == B_A) { if (!lDown) { Mouse.press(MOUSE_LEFT); lDown = 1; } }
-  else if (lDown) { Mouse.release(MOUSE_LEFT); lDown = 0; }
-  if (m == B_T) { if (!rDown) { Mouse.press(MOUSE_RIGHT); rDown = 1; } }
-  else if (rDown) { Mouse.release(MOUSE_RIGHT); rDown = 0; }
-
+  if (bitCount(m) >= 4) return;
   unsigned long now = millis();
-  if (now - lastMouse >= 12) {
-    lastMouse = now;
-    int dx = ((m & B_I) ? 6 : 0) - ((m & B_E) ? 6 : 0);
-    int dy = ((m & B_Y) ? 6 : 0) - ((m & B_R) ? 6 : 0);
-    int wh = ((m & B_S) ? 1 : 0) - ((m & B_O) ? 1 : 0);
-    if (dx || dy || wh) Mouse.move(dx, dy, wh);
-  }
+
+  bool wantL = (m & B_A) && !(m & B_T);
+  bool wantR = (m & B_T) && !(m & B_A);
+  if (wantL) { if (!lBtnT) lBtnT = now; else if (!lDown && now - lBtnT >= 50) { Mouse.press(MOUSE_LEFT); lDown = 1; } }
+  else { if (lDown) { Mouse.release(MOUSE_LEFT); lDown = 0; } lBtnT = 0; }
+  if (wantR) { if (!rBtnT) rBtnT = now; else if (!rDown && now - rBtnT >= 50) { Mouse.press(MOUSE_RIGHT); rDown = 1; } }
+  else { if (rDown) { Mouse.release(MOUSE_RIGHT); rDown = 0; } rBtnT = 0; }
+
+  uint8_t moveMask = m & (B_R|B_Y|B_E|B_I|B_S|B_O);
+  if (moveMask) {
+    if (!mouseMoveT) mouseMoveT = now;
+    if (now - mouseMoveT >= 45 && now - lastMouse >= 12) {
+      lastMouse = now;
+      int dx = ((m & B_I) ? 6 : 0) - ((m & B_E) ? 6 : 0);
+      int dy = ((m & B_Y) ? 6 : 0) - ((m & B_R) ? 6 : 0);
+      int wh = ((m & B_S) ? 1 : 0) - ((m & B_O) ? 1 : 0);
+      if (dx || dy || wh) Mouse.move(dx, dy, wh);
+    }
+  } else mouseMoveT = 0;
 }
 
 uint8_t readMask() {
@@ -181,7 +204,7 @@ void setup() {
 
 void loop() {
   uint8_t m = readMask();
-  if (m == 0xFF) { clearAll(); panicWait = 1; prevM = m; return; }
+  if (bitCount(m) >= 5) { clearAll(); panicWait = 1; prevM = m; return; }
   if (panicWait) { if (m == 0) panicWait = 0; prevM = m; return; }
   if (lockedL == L_NAV)   { doNav(m);   prevM = m; return; }
   if (lockedL == L_MOUSE) { doMouse(m); prevM = m; return; }
