@@ -1,6 +1,6 @@
 # artsey-tr — ARTSEY.IO v0.9 (TR) DIY One-Handed Chording Keyboard
 
-Sıfırdan el yapımı, **sağ el ARTSEY.IO v0.9 (Türkçe Q uyumlu)** 8 tuşlu chording (akorlu) klavye ve fare kontrol cihazı.
+Sıfırdan el yapımı, **sağ el ARTSEY.IO v0.9 (Türkçe uyumlu)** 8 tuşlu chording (akorlu) klavye ve fare kontrol cihazı.
 
 ![ARTSEY.IO v0.9 (TR) Sağ El Referans Posteri](docs/layout-tr-v0.9.jpeg)
 
@@ -21,7 +21,7 @@ Sıfırdan el yapımı, **sağ el ARTSEY.IO v0.9 (Türkçe Q uyumlu)** 8 tuşlu 
 ## 2. Öne Çıkan Özellikler
 
 - **52 çakışmasız (0 collision) taban kombosu:** 26 harf (`a–z`), Space, Enter, Backspace, Delete, Esc, Tab, noktalama (`, . / ' ! ?`), One-Shot/Lock modifier'lar ve kısayollar.
-- **Türkçe Q Scancode Çevirisi (`TURKISH_Q_OS 1`):** US QWERTY HID scancode'ları Türkçe Q düzenine otomatik eşlenir.
+- **Türkçe Scancode Çevirisi (`TURKISH_Q_OS 1`):** US QWERTY HID scancode'ları Türkçe düzenine otomatik eşlenir.
 - **Dinamik Hold Katmanları (Tuşa Özel Süreler):**
   - `O` Hold (`150 ms`) → Türkçe Harfler (`ç ğ ı ö ş ü`) — kaydırmalı (rolling) basış
   - `S` Hold (`160 ms`) → Sayılar (`1–6` tek tuş, `7–0` iki tuş)
