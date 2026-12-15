@@ -1,0 +1,21 @@
+name: ARTSEY Simulator CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile C++17 edge-case simulator
+        run: g++ -std=c++17 -Wall -Wextra -O2 simulator/artsey_simulator.cpp -o simulator/artsey_simulator
+
+      - name: Run edge-case test suite
+        run: ./simulator/artsey_simulator
