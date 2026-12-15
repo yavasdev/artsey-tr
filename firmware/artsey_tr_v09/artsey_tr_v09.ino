@@ -73,6 +73,10 @@ void clearAll() {
   lockedL=activeL=L_BASE; holdAct=holdUsed=bsRep=0; holdBit=chordM=0;
 }
 
+void tapCombo(uint8_t modKey, uint8_t k) {
+  Keyboard.press(modKey); Keyboard.press(k); delay(8); Keyboard.releaseAll();
+}
+
 void tapRaw(uint8_t k, uint8_t mod) {
   if (mod == M_ALTGR) Keyboard.press(KEY_RIGHT_ALT);
   else if (osShift || shiftLock || mod == M_SHIFT) Keyboard.press(KEY_LEFT_SHIFT);
@@ -106,6 +110,13 @@ void runTable(const Chord* t, size_t n, uint8_t m, bool raw) {
 void doBase(uint8_t m) {
   if (m == (B_R|B_E|B_I)) { lockedL = L_NAV;   return; }
   if (m == (B_A|B_T|B_Y)) { lockedL = L_MOUSE; return; }
+  if (m == (B_E|B_R|B_Y)) { tapCombo(KEY_LEFT_CTRL,  KEY_BACKSPACE); return; }
+  if (m == (B_A|B_E|B_Y)) { tapCombo(KEY_LEFT_SHIFT, KEY_RETURN);    return; }
+  if (m == (B_A|B_E|B_R)) { tapCombo(KEY_LEFT_CTRL,  'a');           return; }
+  if (m == (B_O|B_S))     { tapCombo(KEY_LEFT_CTRL,  'z');           return; }
+  if (m == (B_T|B_O))     { tapCombo(KEY_LEFT_CTRL,  'y');           return; }
+  if (m == (B_R|B_Y))     { tapCombo(KEY_LEFT_CTRL,  'c');           return; }
+  if (m == (B_T|B_Y))     { tapCombo(KEY_LEFT_CTRL,  'v');           return; }
   if (m == (B_E|B_R|B_T|B_S)) { osShift = !osShift; return; }
   if (m == (B_A|B_Y|B_I|B_O)) { shiftLock = !shiftLock; return; }
   if (m == (B_S|B_E)) { osCtrl = !osCtrl; return; }
