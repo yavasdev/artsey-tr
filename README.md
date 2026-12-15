@@ -2,7 +2,7 @@
 
 Sıfırdan el yapımı, **sağ el ARTSEY.IO v0.9 (Türkçe Q uyumlu)** 8 tuşlu chording (akorlu) klavye ve fare kontrol cihazı.
 
-![ARTSEY.IO v0.9 (TR) Sağ El Referans Posteri](docs/layout-tr-v0.9.png)
+![ARTSEY.IO v0.9 (TR) Sağ El Referans Posteri](docs/layout-tr-v0.9.jpeg)
 
 ---
 
@@ -78,7 +78,7 @@ artsey-tr/
 ├── LICENSE                          # MIT Lisansı
 ├── docs/
 │   ├── hardware-build.md            # Kredi kartı delik ölçüleri, lehimleme, kasa/bant montajı
-│   ├── layout-tr-v0.9.png           # Türkçe ARTSEY v0.9 referans posteri
+│   ├── layout-tr-v0.9.jpeg           # Türkçe ARTSEY v0.9 referans posteri
 │   └── wireless-nrf52840-plan.md    # nRF52840 Pro Micro, LiPo B+/B- şarj ve ZMK geçiş notları
 ├── firmware/
 │   ├── hardware_test/
