@@ -37,6 +37,9 @@ Standart MX keycap aralığı (`19 mm` pitch) korunarak kart üzerine 2 satır �
   +---------------------------------------------+ 55 mm
 ```
 
+![Tamamlanmış 8 tuşlu ARTSEY.IO v0.9 üst görünüm](assets/artsey-tr-top-view.jpg)
+*PVC kredi kartı üst plakaya monte edilmiş 8× MX switch (`A R T S` / `E Y I O`) ve 9-pin şerit kablo çıkışı.*
+
 ---
 
 ## 3. Kablolama & Doğrulanmış Pin Haritası
@@ -60,11 +63,18 @@ Firmware dizisi:
 const uint8_t PINS[8] = {4, 3, 8, 6, 5, 2, 9, 7}; // A, R, T, S, E, Y, I, O
 ```
 
+| Alt Yüzey Lehimleme Yakın Çekim | Kart ve Pro Micro Tam Alt Görünüm |
+| :---: | :---: |
+| ![Switch bacakları, ortak GND hattı ve renkli kablolar](assets/underside-soldering-closeup.jpg) | ![Tam alt görünüm ve şerit kablo yönlendirmesi](assets/artsey-tr-bottom-view.jpg) |
+
 ---
 
 ## 4. Modüler 9-Pin Soket & Kasa Montajı
 
 1. 8 switch bacağının ortak toprak hattını tek bir hat üzerinde birleştirip ayrı beyaz `GND` kablosuna lehimleyin.
 2. Her switch'in sinyal bacağını tablodaki renkli DuPont dişi kabloya lehimleyip makaron/bant ile yalıtın.
-3. Pro Micro pin header'larına DuPont dişi konnektörleri (`GND` + `Pin 2–9`) takarak **çıkarılabilir 9 pinlik modüler bağlantı** elde edin. Bu sayede ileride lehim sökmeden **nRF52840 Pro Micro (Bluetooth/ZMK)** yükseltmesine geçilebilir.
-4. Alt yüzeyi kısa devreye karşı yalıtarak kredi kartı gövdesine sabitleyin ve ilk açılışta `firmware/hardware_test/hardware_test.ino` ile tüm switch'leri doğrulayın.
+3. Pro Micro pin header'larına DuPont dişi konnektörleri (`GND` + `Pin 2–9`) takarak **çıkarılabilir 9 pinlik modüler bağlantı** elde edin. Bu sayede ileride lehim sökmeden [nRF52840 Pro Micro (Bluetooth/ZMK)](wireless-nrf52840-plan.md) yükseltmesine geçilebilir.
+4. Alt yüzeyi kısa devreye karşı yalıtarak kredi kartı gövdesine sabitleyin ve ilk açılışta [firmware/hardware_test/hardware_test.ino](../firmware/hardware_test/hardware_test.ino) ile tüm switch'leri doğrulayın.
+
+![Arduino Pro Micro 9-Pin DuPont Bağlantısı](assets/pro-micro-pinout-wiring.jpg)
+*USB bağlı Arduino Pro Micro üzerinde 8 renkli sinyal kablosu (`Pin 2–9`) ve ortak beyaz `GND` konnektörü.*

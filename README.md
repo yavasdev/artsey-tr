@@ -39,7 +39,13 @@ Sıfırdan el yapımı, **sağ el ARTSEY.IO v0.9 (Türkçe Q uyumlu)** 8 tuşlu 
 
 ---
 
-## 3. Doğrulanmış Pin Haritası (`PINS[8] = {A, R, T, S, E, Y, I, O}`)
+## 3. Donanım Prototipi & Doğrulanmış Pin Haritası (`PINS[8] = {A, R, T, S, E, Y, I, O}`)
+
+| Üst Görünüm (`A R T S / E Y I O`) | Alt Görünüm & Kablo Düzeni |
+| :---: | :---: |
+| [![ARTSEY.IO v0.9 (TR) Üst Görünüm](docs/assets/artsey-tr-top-view.jpg)](docs/hardware-build.md#2-kredi-kartı-üst-plaka-delik-ölçüleri) | [![ARTSEY.IO v0.9 (TR) Alt Görünüm](docs/assets/artsey-tr-bottom-view.jpg)](docs/hardware-build.md#3-kablolama--doğrulanmış-pin-haritası) |
+| **Pro Micro 9-Pin Modüler Soket** | **Switch Alt Yüzey Lehimleme** |
+| [![Arduino Pro Micro 9-Pin DuPont Bağlantısı](docs/assets/pro-micro-pinout-wiring.jpg)](docs/hardware-build.md#4-modüler-9-pin-soket--kasa-montajı) | [![Alt Yüzey Lehimleme Yakın Çekim](docs/assets/underside-soldering-closeup.jpg)](docs/hardware-build.md#3-kablolama--doğrulanmış-pin-haritası) |
 
 | Sıra | Tuş | Bit Maskesi | Pro Micro Pini | Kablo Rengi |
 | :--- | :---: | :---: | :---: | :--- |
@@ -77,6 +83,11 @@ artsey-tr/
 ├── README.md                        # Proje tanıtımı, pinout, kurulum ve Türkçe düzen posteri
 ├── LICENSE                          # MIT Lisansı
 ├── docs/
+│   ├── assets/
+│   │   ├── artsey-tr-top-view.jpg          # Tamamlanmış prototip üst görünüm (A R T S / E Y I O)
+│   │   ├── artsey-tr-bottom-view.jpg       # Alt yüzey kablolama ve Pro Micro bağlantısı
+│   │   ├── pro-micro-pinout-wiring.jpg     # 9-pin çıkarılabilir DuPont soketi (Pin 2-9 + GND)
+│   │   └── underside-soldering-closeup.jpg # Ortak GND hattı ve switch lehimleme yakın çekim
 │   ├── hardware-build.md            # Kredi kartı delik ölçüleri, lehimleme, kasa/bant montajı
 │   ├── layout-tr-v0.9.jpeg           # Türkçe ARTSEY v0.9 referans posteri
 │   └── wireless-nrf52840-plan.md    # nRF52840 Pro Micro, LiPo B+/B- şarj ve ZMK geçiş notları

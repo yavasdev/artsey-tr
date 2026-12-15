@@ -46,6 +46,9 @@ Aynı 9 pinlik dişi header doğrudan takıldığında her Arduino pini karşıl
 
 *(Not: Kullanılan SuperMini revizyonunun ipek baskısı takılmadan önce multimetre ile doğrulanmalıdır.)*
 
+![Mevcut v1 Arduino Pro Micro 9-Pin Modüler DuPont Soketi](assets/pro-micro-pinout-wiring.jpg)
+*Mevcut v1 kablolamadaki çıkarılabilir 9 pinlik DuPont bloğu; lehim sökmeden doğrudan nRF52840 pin header'larına aktarılır. Detaylı kablo renkleri için [docs/hardware-build.md](hardware-build.md) rehberine bakın.*
+
 ---
 
 ## 4. ZMK Firmware Geçiş Notları
