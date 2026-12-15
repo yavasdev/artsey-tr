@@ -37,7 +37,8 @@ const Chord BASE_TBL[] = {
 };
 
 const Chord NUM_TBL[] = {
-  {B_A,'1',0},{B_R,'2',0},{B_T,'3',0},{B_E,'4',0},{B_Y,'5',0},{B_I,'6',0}
+  {B_A,'1',0},{B_R,'2',0},{B_T,'3',0},{B_E,'4',0},{B_Y,'5',0},{B_I,'6',0},
+  {B_A|B_R,'7',0},{B_R|B_T,'8',0},{B_E|B_Y,'9',0},{B_Y|B_I,'0',0}
 };
 
 const Chord TR_TBL[] = {
@@ -61,15 +62,15 @@ const Chord SYM_TBL[] = {
 };
 
 bool rawSt[8]={1,1,1,1,1,1,1,1}, stableSt[8]={1,1,1,1,1,1,1,1};
-unsigned long lastChg[8]={0}, holdStart=0, lastMouse=0;
+unsigned long lastChg[8]={0}, holdStart=0, lastMouse=0, bsStart=0, bsLast=0;
 uint8_t prevM=0, chordM=0, holdBit=0, lockedL=L_BASE, activeL=L_BASE;
-bool holdAct=0, panicWait=0, lDown=0, rDown=0;
+bool holdAct=0, holdUsed=0, panicWait=0, bsRep=0, lDown=0, rDown=0;
 bool osShift=0, shiftLock=0, osCtrl=0, osAlt=0, osGui=0;
 
 void clearAll() {
   Keyboard.releaseAll(); Mouse.release(MOUSE_LEFT); Mouse.release(MOUSE_RIGHT);
   lDown=rDown=0; osShift=shiftLock=osCtrl=osAlt=osGui=0;
-  lockedL=activeL=L_BASE; holdAct=0; holdBit=chordM=0;
+  lockedL=activeL=L_BASE; holdAct=holdUsed=bsRep=0; holdBit=chordM=0;
 }
 
 void tapRaw(uint8_t k, uint8_t mod) {
@@ -174,20 +175,28 @@ void loop() {
   if (lockedL == L_NAV)   { doNav(m);   prevM = m; return; }
   if (lockedL == L_MOUSE) { doMouse(m); prevM = m; return; }
 
+  if (!holdAct && m == (B_E|B_R)) {
+    if (prevM != (B_E|B_R)) bsStart = millis();
+    else if (millis() - bsStart >= 350 && millis() - bsLast >= 65) {
+      tapRaw(KEY_BACKSPACE, 0); bsLast = millis(); bsRep = 1; chordM = 0;
+    }
+  } else if (bsRep) { if (m == 0) bsRep = 0; prevM = m; return; }
+
   if (!holdAct) {
     if (prevM == 0 && (m==B_S || m==B_O || m==B_A || m==B_E)) { holdBit = m; holdStart = millis(); }
     else if (m != holdBit) holdBit = 0;
     if (holdBit && millis() - holdStart >= 220) {
-      holdAct = 1; chordM = 0;
+      holdAct = 1; holdUsed = 0; chordM = 0;
       activeL = (holdBit==B_S) ? L_NUM : (holdBit==B_O) ? L_TR : (holdBit==B_A) ? L_PAREN : L_SYM;
     }
   }
 
   if (holdAct) {
     uint8_t sub = m & ~holdBit;
-    if (sub) { chordM |= sub; }
+    if (sub) { chordM |= sub; holdUsed = 1; }
     else if (chordM) { doHold(activeL, chordM); chordM = 0; }
     if (!(m & holdBit)) {
+      if (!holdUsed) doBase(holdBit);
       holdAct = 0; activeL = L_BASE; holdBit = 0; chordM = 0;
     }
   } else {
