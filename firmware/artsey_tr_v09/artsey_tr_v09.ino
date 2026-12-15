@@ -24,6 +24,42 @@ const uint8_t PINS[8] = {4, 3, 8, 6, 5, 2, 9, 7}; // A, R, T, S, E, Y, I, O
 #define M_SHIFT 1
 #define M_ALTGR 2
 
+struct Chord { uint8_t mask; uint8_t key; uint8_t mod; };
+
+const Chord BASE_TBL[] = {
+  {B_A,'a',0},{B_R,'r',0},{B_T,'t',0},{B_S,'s',0},{B_E,'e',0},{B_Y,'y',0},{B_I,'i',0},{B_O,'o',0},
+  {B_E|B_O,'b',0},{B_E|B_Y,'c',0},{B_A|B_R|B_T,'d',0},{B_A|B_R,'f',0},{B_R|B_T,'g',0},{B_E|B_I,'h',0},
+  {B_T|B_S,'j',0},{B_Y|B_O,'k',0},{B_E|B_Y|B_I,'l',0},{B_Y|B_I|B_O,'m',0},{B_I|B_O,'n',0},{B_E|B_I|B_O,'p',0},
+  {B_A|B_T|B_S,'q',0},{B_Y|B_I,'u',0},{B_R|B_S,'v',0},{B_A|B_S,'w',0},{B_R|B_T|B_S,'x',0},{B_A|B_R|B_T|B_S,'z',0},
+  {B_E|B_Y|B_I|B_O,' ',0},{B_A|B_E,KEY_RETURN,0},{B_E|B_R,KEY_BACKSPACE,0},{B_I|B_R,KEY_DELETE,0},
+  {B_A|B_R|B_O,KEY_ESC,0},{B_A|B_R|B_T|B_O,KEY_TAB,0},
+  {B_A|B_Y,',',0},{B_A|B_I,'.',0},{B_A|B_O,'/',0},{B_A|B_Y|B_I,'\'',0},{B_T|B_I,'!',0},{B_A|B_T|B_I,'?',0}
+};
+
+const Chord NUM_TBL[] = {
+  {B_A,'1',0},{B_R,'2',0},{B_T,'3',0},{B_E,'4',0},{B_Y,'5',0},{B_I,'6',0}
+};
+
+const Chord TR_TBL[] = {
+  {B_A,'.',0},{B_R,'[',0},{B_T,'i',0},{B_E,',',0},{B_Y,';',0},{B_I,']',0}
+};
+
+const Chord PAREN_TBL[] = {
+#if TURKISH_Q_OS
+  {B_R,'8',M_SHIFT},{B_T,'8',M_ALTGR},{B_S,'7',M_ALTGR},{B_Y,'9',M_SHIFT},{B_I,'9',M_ALTGR},{B_O,'0',M_ALTGR}
+#else
+  {B_R,'(',0},{B_T,'[',0},{B_S,'{',0},{B_Y,')',0},{B_I,']',0},{B_O,'}',0}
+#endif
+};
+
+const Chord SYM_TBL[] = {
+#if TURKISH_Q_OS
+  {B_A,'3',M_ALTGR},{B_R,'\\',M_ALTGR},{B_T,'\\',M_SHIFT},{B_S,'-',M_ALTGR},{B_Y,'q',M_ALTGR},{B_I,'=',0},{B_O,'0',M_SHIFT}
+#else
+  {B_A,'#',0},{B_R,'`',0},{B_T,';',0},{B_S,'\\',0},{B_Y,'@',0},{B_I,'-',0},{B_O,'=',0}
+#endif
+};
+
 bool rawSt[8]={1,1,1,1,1,1,1,1}, stableSt[8]={1,1,1,1,1,1,1,1};
 unsigned long lastChg[8]={0}, holdStart=0, lastMouse=0;
 uint8_t prevM=0, chordM=0, holdBit=0, lockedL=L_BASE, activeL=L_BASE;
@@ -59,6 +95,13 @@ void sendMapped(uint8_t k, uint8_t mod) {
   tapRaw(k, mod);
 }
 
+void runTable(const Chord* t, size_t n, uint8_t m, bool raw) {
+  for (size_t i=0; i<n; i++) if (t[i].mask == m) {
+    if (raw) tapRaw(t[i].key, t[i].mod); else sendMapped(t[i].key, t[i].mod);
+    return;
+  }
+}
+
 void doBase(uint8_t m) {
   if (m == (B_R|B_E|B_I)) { lockedL = L_NAV;   return; }
   if (m == (B_A|B_T|B_Y)) { lockedL = L_MOUSE; return; }
@@ -67,97 +110,14 @@ void doBase(uint8_t m) {
   if (m == (B_S|B_E)) { osCtrl = !osCtrl; return; }
   if (m == (B_S|B_Y)) { osGui  = !osGui;  return; }
   if (m == (B_S|B_I)) { osAlt  = !osAlt;  return; }
-
-  if (m == B_A) sendMapped('a', 0);
-  else if (m == B_R) sendMapped('r', 0);
-  else if (m == B_T) sendMapped('t', 0);
-  else if (m == B_S) sendMapped('s', 0);
-  else if (m == B_E) sendMapped('e', 0);
-  else if (m == B_Y) sendMapped('y', 0);
-  else if (m == B_I) sendMapped('i', 0);
-  else if (m == B_O) sendMapped('o', 0);
-  else if (m == (B_E|B_O)) sendMapped('b', 0);
-  else if (m == (B_E|B_Y)) sendMapped('c', 0);
-  else if (m == (B_A|B_R|B_T)) sendMapped('d', 0);
-  else if (m == (B_A|B_R)) sendMapped('f', 0);
-  else if (m == (B_R|B_T)) sendMapped('g', 0);
-  else if (m == (B_E|B_I)) sendMapped('h', 0);
-  else if (m == (B_T|B_S)) sendMapped('j', 0);
-  else if (m == (B_Y|B_O)) sendMapped('k', 0);
-  else if (m == (B_E|B_Y|B_I)) sendMapped('l', 0);
-  else if (m == (B_Y|B_I|B_O)) sendMapped('m', 0);
-  else if (m == (B_I|B_O)) sendMapped('n', 0);
-  else if (m == (B_E|B_I|B_O)) sendMapped('p', 0);
-  else if (m == (B_A|B_T|B_S)) sendMapped('q', 0);
-  else if (m == (B_Y|B_I)) sendMapped('u', 0);
-  else if (m == (B_R|B_S)) sendMapped('v', 0);
-  else if (m == (B_A|B_S)) sendMapped('w', 0);
-  else if (m == (B_R|B_T|B_S)) sendMapped('x', 0);
-  else if (m == (B_A|B_R|B_T|B_S)) sendMapped('z', 0);
-  else if (m == (B_E|B_Y|B_I|B_O)) sendMapped(' ', 0);
-  else if (m == (B_A|B_E)) sendMapped(KEY_RETURN, 0);
-  else if (m == (B_E|B_R)) sendMapped(KEY_BACKSPACE, 0);
-  else if (m == (B_I|B_R)) sendMapped(KEY_DELETE, 0);
-  else if (m == (B_A|B_R|B_O)) sendMapped(KEY_ESC, 0);
-  else if (m == (B_A|B_R|B_T|B_O)) sendMapped(KEY_TAB, 0);
-  else if (m == (B_A|B_Y)) sendMapped(',', 0);
-  else if (m == (B_A|B_I)) sendMapped('.', 0);
-  else if (m == (B_A|B_O)) sendMapped('/', 0);
-  else if (m == (B_A|B_Y|B_I)) sendMapped('\'', 0);
-  else if (m == (B_T|B_I)) sendMapped('!', 0);
-  else if (m == (B_A|B_T|B_I)) sendMapped('?', 0);
+  runTable(BASE_TBL, sizeof(BASE_TBL)/sizeof(Chord), m, false);
 }
 
 void doHold(uint8_t l, uint8_t m) {
-  if (l == L_NUM) {
-    if (m == B_A) tapRaw('1', 0);
-    else if (m == B_R) tapRaw('2', 0);
-    else if (m == B_T) tapRaw('3', 0);
-    else if (m == B_E) tapRaw('4', 0);
-    else if (m == B_Y) tapRaw('5', 0);
-    else if (m == B_I) tapRaw('6', 0);
-  } else if (l == L_TR) {
-    if (m == B_A) tapRaw('.', 0);
-    else if (m == B_R) tapRaw('[', 0);
-    else if (m == B_T) tapRaw('i', 0);
-    else if (m == B_E) tapRaw(',', 0);
-    else if (m == B_Y) tapRaw(';', 0);
-    else if (m == B_I) tapRaw(']', 0);
-  } else if (l == L_PAREN) {
-#if TURKISH_Q_OS
-    if (m == B_R) tapRaw('8', M_SHIFT);
-    else if (m == B_T) tapRaw('8', M_ALTGR);
-    else if (m == B_S) tapRaw('7', M_ALTGR);
-    else if (m == B_Y) tapRaw('9', M_SHIFT);
-    else if (m == B_I) tapRaw('9', M_ALTGR);
-    else if (m == B_O) tapRaw('0', M_ALTGR);
-#else
-    if (m == B_R) tapRaw('(', 0);
-    else if (m == B_T) tapRaw('[', 0);
-    else if (m == B_S) tapRaw('{', 0);
-    else if (m == B_Y) tapRaw(')', 0);
-    else if (m == B_I) tapRaw(']', 0);
-    else if (m == B_O) tapRaw('}', 0);
-#endif
-  } else if (l == L_SYM) {
-#if TURKISH_Q_OS
-    if (m == B_A) tapRaw('3', M_ALTGR);
-    else if (m == B_R) tapRaw('\\', M_ALTGR);
-    else if (m == B_T) tapRaw('\\', M_SHIFT);
-    else if (m == B_S) tapRaw('-', M_ALTGR);
-    else if (m == B_Y) tapRaw('q', M_ALTGR);
-    else if (m == B_I) tapRaw('=', 0);
-    else if (m == B_O) tapRaw('0', M_SHIFT);
-#else
-    if (m == B_A) tapRaw('#', 0);
-    else if (m == B_R) tapRaw('`', 0);
-    else if (m == B_T) tapRaw(';', 0);
-    else if (m == B_S) tapRaw('\\', 0);
-    else if (m == B_Y) tapRaw('@', 0);
-    else if (m == B_I) tapRaw('-', 0);
-    else if (m == B_O) tapRaw('=', 0);
-#endif
-  }
+  if (l == L_NUM)   runTable(NUM_TBL,   sizeof(NUM_TBL)/sizeof(Chord),   m, true);
+  if (l == L_TR)    runTable(TR_TBL,    sizeof(TR_TBL)/sizeof(Chord),    m, true);
+  if (l == L_PAREN) runTable(PAREN_TBL, sizeof(PAREN_TBL)/sizeof(Chord), m, true);
+  if (l == L_SYM)   runTable(SYM_TBL,   sizeof(SYM_TBL)/sizeof(Chord),   m, true);
 }
 
 void doNav(uint8_t m) {
