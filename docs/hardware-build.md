@@ -26,16 +26,8 @@ Standart MX keycap aralığı (`19 mm` pitch) korunarak kart üzerine 2 satır �
 - **X Koordinatları (Soldan Sağa):** `14 mm`, `33 mm`, `52 mm`, `71 mm`
 - **Y Koordinatları (Üstten Alta):** `18 mm` (Üst sıra: `A R T S`), `37 mm` (Alt sıra: `E Y I O`)
 
-```text
-  0        14       33       52       71       85 mm
-  +---------------------------------------------+ 0 mm
-  |                                             |
-  |        (A)      (R)      (T)      (S)       | 18 mm
-  |                                             |
-  |        (E)      (Y)      (I)      (O)       | 37 mm
-  |                                             |
-  +---------------------------------------------+ 55 mm
-```
+![Kredi Kartı Üst Plaka Ölçüleri (85 × 55 mm)](assets/plate-dimensions-85x55mm.png)
+*Üst plaka teknik çizimi: `85 × 55 mm` kart üzerinde `19 mm` tuş aralığı, `4 mm` delik merkezleri ve üst/alt `~8 mm` strafor destek bölgeleri.*
 
 ![Tamamlanmış 8 tuşlu ARTSEY.IO v0.9 üst görünüm](assets/artsey-tr-top-view.jpg)
 *PVC kredi kartı üst plakaya monte edilmiş 8× MX switch (`A R T S` / `E Y I O`) ve 9-pin şerit kablo çıkışı.*
@@ -45,6 +37,9 @@ Standart MX keycap aralığı (`19 mm` pitch) korunarak kart üzerine 2 satır �
 ## 3. Kablolama & Doğrulanmış Pin Haritası
 
 Her switch'in bir bacağı ortak `GND` hattında birleştirilir, diğer bacağı doğrudan ilgili Pro Micro dijital pinine bağlanır. Dahili pull-up dirençleri (`INPUT_PULLUP`) kullanıldığı için harici direnç veya diyot matrisi gerekmez (8 tuş = 8 bağımsız pin, %100 NKRO, ghosting yok).
+
+![9-Pin Modüler Kablolama Şeması](assets/wiring-schematic-9pin.png)
+*Modüler 9-pin bağlantı topolojisi: arka yüzde ortak `GND` hattı + her switch'ten ayrı izoleli 8 sinyal kablosu (`9'lu fiş` ile Pro Micro / nRF52840 arası `Tak / Çıkar`). Fiziksel prototipte doğrulanan gerçek pin sıralaması aşağıdaki tabloda verilmiştir.*
 
 | Sıra | Tuş | Bit Maskesi | Pro Micro Pini | Kablo Rengi |
 | :--- | :---: | :---: | :---: | :--- |

@@ -2,6 +2,9 @@
 
 v1 kablolu prototipte kullanılan **9 pinlik çıkarılabilir DuPont soketi (`GND` + `Pin 2–9`)** sayesinde, mevcut 8 mekanik switch ve kredi kartı gövdesine lehim sökmeden doğrudan **SuperMini nRF52840 Pro Micro (nice!nano v2 uyumlu)** karta geçilebilir.
 
+![9-Pin Modüler Fiş ile Pro Micro / nRF52840 Geçiş Şeması](assets/wiring-schematic-9pin.png)
+*`9'lu fiş` mimarisi sayesinde mevcut kredi kartı switch gövdesi bozulmadan Pro Micro'dan nRF52840'a tak-çalıştır geçiş yapılabilir.*
+
 ---
 
 ## 1. Donanım Bileşenleri (v2)

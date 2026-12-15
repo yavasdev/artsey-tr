@@ -86,8 +86,10 @@ artsey-tr/
 │   ├── assets/
 │   │   ├── artsey-tr-top-view.jpg          # Tamamlanmış prototip üst görünüm (A R T S / E Y I O)
 │   │   ├── artsey-tr-bottom-view.jpg       # Alt yüzey kablolama ve Pro Micro bağlantısı
+│   │   ├── plate-dimensions-85x55mm.png    # 85×55 mm kredi kartı üst plaka ölçü çizimi
 │   │   ├── pro-micro-pinout-wiring.jpg     # 9-pin çıkarılabilir DuPont soketi (Pin 2-9 + GND)
-│   │   └── underside-soldering-closeup.jpg # Ortak GND hattı ve switch lehimleme yakın çekim
+│   │   ├── underside-soldering-closeup.jpg # Ortak GND hattı ve switch lehimleme yakın çekim
+│   │   └── wiring-schematic-9pin.png       # 9-pin modüler fiş & Pro Micro / nRF52840 şeması
 │   ├── hardware-build.md            # Kredi kartı delik ölçüleri, lehimleme, kasa/bant montajı
 │   ├── layout-tr-v0.9.jpeg           # Türkçe ARTSEY v0.9 referans posteri
 │   └── wireless-nrf52840-plan.md    # nRF52840 Pro Micro, LiPo B+/B- şarj ve ZMK geçiş notları
