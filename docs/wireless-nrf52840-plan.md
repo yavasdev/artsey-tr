@@ -57,7 +57,7 @@ Aynı 9 pinlik dişi header doğrudan takıldığında her Arduino pini karşıl
 ## 4. ZMK Firmware Geçiş Notları
 
 - **Direct GPIO Kscan:** 8 tuş doğrudan pinlere bağlı olduğu için ZMK devicetree tarafında `zmk,kscan-gpio-direct` kullanılır (diyot matrisi gerekmez, `GPIO_ACTIVE_LOW | GPIO_PULL_UP`).
-- **ARTSEY v0.9 + Türkçe Q Katmanları:**
+- **ARTSEY v0.9 + Türkçe Katmanları:**
   - Taban, Sayı (`S` Hold), Türkçe (`O` Hold), Parantez (`A` Hold), Sembol (`E` Hold), Kilitli Nav (`R+E+I`) ve Kilitli Mouse (`A+T+Y`) katmanları ZMK `combos`, `hold-tap` (`balanced` / `tap-preferred`) ve `sticky-key` davranışlarıyla birebir taşınabilir.
   - ZMK'nin dahili `CONFIG_ZMK_KSCAN_DEBOUNCE_PRESS_MS` ve `CONFIG_ZMK_KSCAN_DEBOUNCE_RELEASE_MS` ayarlarıyla v1'deki Eager-Edge hızlı bırakış hissi korunabilir.
 - **BLE Çoklu Profil:** 5 adede kadar Bluetooth cihazı (`BT_SEL 0..4`) arasında geçiş için ek bir Sistem/BT katmanı atanabilir.
