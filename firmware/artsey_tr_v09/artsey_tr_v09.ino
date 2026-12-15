@@ -204,6 +204,7 @@ void setup() {
 
 void loop() {
   uint8_t m = readMask();
+  uint8_t rising = m & ~prevM;
   if (bitCount(m) >= 5) { clearAll(); panicWait = 1; prevM = m; return; }
   if (panicWait) { if (m == 0) panicWait = 0; prevM = m; return; }
   if (lockedL == L_NAV)   { doNav(m);   prevM = m; return; }
@@ -227,8 +228,13 @@ void loop() {
 
   if (holdAct) {
     uint8_t sub = m & ~holdBit;
-    if (sub) { chordM |= sub; holdUsed = 1; }
-    else if (chordM) { doHold(activeL, chordM); chordM = 0; }
+    uint8_t subRise = rising & ~holdBit;
+    if (activeL == L_NUM) {
+      if (sub) { chordM |= sub; holdUsed = 1; }
+      else if (chordM) { doHold(activeL, chordM); chordM = 0; }
+    } else if (subRise) {
+      for (int i=0; i<8; i++) if (subRise & (1 << i)) { doHold(activeL, 1 << i); holdUsed = 1; }
+    }
     if (!(m & holdBit)) {
       if (!holdUsed) doBase(holdBit);
       holdAct = 0; activeL = L_BASE; holdBit = 0; chordM = 0;
